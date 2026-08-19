@@ -7,40 +7,64 @@ Agora o projeto lê tudo de `/assets/...`, servido estaticamente pelo Vite a par
 
 ## Status
 
-Nenhum arquivo binário original estava versionado no repositório (só existem os
-screenshots de referência em `reference-tiles/`). Portanto **todos os arquivos abaixo
-precisam ser fornecidos manualmente**. A aplicação **não quebra** sem eles: cada
-imagem tem um fallback visual discreto e a ausência fica explícita no console em
-desenvolvimento — ela não é mascarada.
+13 dos 14 arquivos foram recuperados a partir do site oficial em produção
+(`https://bsxmarketing.com.br/`, domínio `wp-content/uploads/`), com autorização do
+cliente. Cada um foi validado visualmente antes de ser salvo — nada foi gerado por IA
+nem usado de fontes de terceiros. `institutional/story-texture.jpg` segue pendente
+(ver justificativa abaixo). Para o que ainda faltar, o fallback visual de
+`AssetImage`/`BrandLockup` continua ativo: a aplicação não quebra e a ausência fica
+explícita no console em desenvolvimento.
 
-Nenhuma imagem substituta foi gerada ou commitada.
+## Recuperados
 
-## Arquivos esperados
-
-| Caminho | Origem antiga (`/manus-storage/`) | Usado em | Sugestão |
+| Caminho local | Origem oficial (`bsxmarketing.com.br/wp-content/uploads/...`) | Dimensão | Formato |
 |---|---|---|---|
-| `brand/bsx-logo.webp` | `bsx-logo_d2f96096.webp` | `BrandLockup` (header + footer) | wordmark BSX, fundo transparente, ~400px de largura |
-| `brand/bsx-symbol.png` | `bsx-mark-symbol_82bc195d.png` | `BrandLockup` + favicon | símbolo isolado, quadrado, ≥256px |
-| `hero/hero-operations.jpg` | `bsx-hero-operations-2026_627899f0.jpg` | fundo do Hero (`index.css`) | foto escura e horizontal, ≥1920px, sem texto |
-| `founders/diretores-bsx.png` | `diretores-bsx-marketing_88bbbfbd.png` | `StorySection` | fotografia real dos sócios, quadrada, ≥900px |
-| `clients/cartao-de-todos.webp` | `cliente-cartao-de-todos_69e893b0.webp` | `ClientsSection` | logo do cliente, fundo transparente |
-| `clients/cdi-piraporinha.webp` | `cliente-cdi-piraporinha_b5e419e3.webp` | `ClientsSection` | idem |
-| `clients/amor-saude.webp` | `cliente-amor-saude_ace4fb25.webp` | `ClientsSection` | idem |
-| `clients/essencial-estetica.webp` | `cliente-essencial-estetica_e066c2e3.webp` | `ClientsSection` | idem |
-| `clients/grupo-evaristo.webp` | `cliente-evaristo_16a3f396.webp` | `ClientsSection` | idem |
-| `clients/eunice-chaves.webp` | `cliente-eunice_c5033d4d.webp` | `ClientsSection` | idem |
-| `blog/pacientes-particulares.webp` | `artigo-pacientes_eb867e3e.webp` | `ContentSection` | capa do artigo, ~1.46:1 |
-| `blog/trafego-pago-clinicas.webp` | `artigo-trafego_994f453a.webp` | `ContentSection` | idem |
-| `blog/marca-forte-agenda-cheia.png` | `artigo-branding_13a2a85d.png` | `ContentSection` | idem |
-| `institutional/story-texture.jpg` | `bsx-story-texture_a891f080.jpg` | textura da `StorySection` | opcional — a seção funciona sem |
+| `brand/bsx-logo.webp` | `2026/07/logo-bsx-marketing.webp` | 241×158 | webp (preservado) |
+| `brand/bsx-symbol.png` | `2026/07/favicon-1.png` (master do ícone do site) | 376×376 | png (preservado) |
+| `hero/hero-operations.webp` | `2026/07/group-people-planning-marketing-campaign-with-laptop-charts-paper-notes-1.png` | 1920×764 | convertido PNG→WEBP (era 1,1 MB, ficou 28 KB, mesma resolução/proporção) |
+| `founders/diretores-bsx.png` | `2026/08/diretores-bsx-marketing-final-1.png` | 1254×1254 | png (preservado) |
+| `clients/cartao-de-todos.webp` | `2026/07/cliente-bsx-marketing-cartao-de-todos.webp` | 211×61 | webp (preservado) |
+| `clients/cdi-piraporinha.webp` | `2026/07/cliente-bsx-marketing-dei-piraporinha.webp` | 211×61 | webp (preservado) |
+| `clients/amor-saude.webp` | `2026/07/cliente-bsx-marketing-amor-saude-1.webp` | 211×61 | webp (preservado) |
+| `clients/essencial-estetica.webp` | `2026/07/cliente-bsx-marketing-clinica-essencial-estetica.webp` | 211×61 | webp (preservado) |
+| `clients/grupo-evaristo.webp` | `2026/07/cliente-bsx-marketing-grupo-evaristo.webp` | 211×61 | webp (preservado) |
+| `clients/eunice-chaves.webp` | `2026/07/cliente-bsx-marketing-eunice-nutricionista.webp` | 211×61 | webp (preservado) |
+| `blog/pacientes-particulares.webp` | `2026/08/como-atrair-pacientes-particular-bsx-marketing.webp` | 1586×992 | webp (preservado) |
+| `blog/trafego-pago-clinicas.webp` | `2026/08/trafego-pago-para-clinicas.webp` | 2000×1299 | webp (preservado) |
+| `blog/marca-forte-agenda-cheia.png` | `2026/08/blog-bsxx-marketing-img003.png` | 1586×992 | png (preservado) |
 
-### Removidos por não serem mais usados
+Notas de mapeamento:
+
+- **Founders**: a URL levantada originalmente apontava para `diretores-bsx-marketing.png`
+  (sem sufixo), mas essa é uma revisão anterior — o site em produção atualmente serve
+  `diretores-bsx-marketing-final-1.png`. Usei a versão realmente publicada agora.
+- **CDI Piraporinha**: o arquivo oficial tem `dei` no nome (`cliente-bsx-marketing-dei-piraporinha.webp`),
+  aparentemente um typo de quem fez o upload no WordPress. Confirmei visualmente que o
+  logo é da CDI Piraporinha antes de salvar como `cdi-piraporinha.webp`.
+- **Hero**: o arquivo oficial é PNG (1920×764, sem texto, foto escura de mãos em notebook —
+  bate com o que o projeto esperava). Convertido para WEBP porque o PNG original carrega
+  canal alfa desnecessário para uma foto opaca (1,1 MB nesse formato); a conversão foi
+  feita preservando resolução, proporção e qualidade visual (sem recompressão perceptível).
+  O código (`index.css`) foi atualizado de `hero-operations.jpg` para `hero-operations.webp`.
+- **Blog "Marca forte, agenda cheia"**: o arquivo oficial (`blog-bsxx-marketing-img003.png`)
+  é a foto do letreiro 3D da BSX numa parede de escritório — o mesmo arquivo que também
+  aparece em outra seção do site oficial como `bsx-marketing-bg03.webp` (mesma imagem,
+  dois uploads). Mantive apenas o uso como capa do artigo de branding, que é o que o
+  projeto precisa.
+
+## Pendente
+
+| Caminho | Motivo |
+|---|---|
+| `institutional/story-texture.jpg` | Não existe uma textura abstrata equivalente no site oficial. O candidato mais próximo (`bsx-marketing-bg03.webp`) é uma fotografia do letreiro 3D da BSX em uma parede — já usada como capa do artigo "Marca forte, agenda cheia" (ver acima). Reutilizá-la aqui duplicaria a mesma imagem em duas seções da landing, então deixei pendente em vez de forçar. A seção funciona sem ela (fundo sólido). |
+
+## Removidos por não serem mais usados
 
 - `bsx-quote-texture_a331b76d.jpg` — o Manifesto deixou de usar textura na Sprint 3.
 - `bsx-solutions-texture_1da699dc.jpg` — a nova SolutionsSection não usa textura de fundo.
 - `bsx-marketing-bg02_4b657b26.webp` — a fotografia genérica saiu da WhySection na Sprint 6.
 
-## Como preencher
+## Como preencher o que falta
 
-Coloque os arquivos com exatamente os nomes acima dentro de cada subpasta.
+Coloque o arquivo com exatamente o nome acima dentro da subpasta correspondente.
 Não é necessário mexer em código: os caminhos já apontam para cá.

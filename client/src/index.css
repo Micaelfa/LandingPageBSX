@@ -336,7 +336,7 @@ a {
   position: absolute;
   inset: -3%;
   background-color: var(--surface-base);
-  background-image: url("/assets/hero/hero-operations.jpg");
+  background-image: url("/assets/hero/hero-operations.webp");
   background-position: calc(50% + var(--hero-shift-x))
     calc(46% + var(--hero-shift-y));
   background-size: cover;
