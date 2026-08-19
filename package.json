@@ -97,5 +97,13 @@
     "overrides": {
       "tailwindcss>nanoid": "3.3.7"
     }
+  },
+  "overrides": {
+    "tailwindcss": {
+      "nanoid": "3.3.7"
+    },
+    "@builder.io/vite-plugin-jsx-loc": {
+      "vite": "$vite"
+    }
   }
 }

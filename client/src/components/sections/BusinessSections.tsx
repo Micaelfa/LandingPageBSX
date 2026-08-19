@@ -1,8 +1,14 @@
 /** Corporate editorial dark: institutional, proof, content, contact, and footer sections retained as focused modules. */
 import { FormEvent, useState } from "react";
 import { ArrowRight, Compass, MessageCircle } from "lucide-react";
-import { articles, clientLogos, whatsappLink } from "@/lib/siteData";
+import {
+  articles,
+  buildWhatsappLink,
+  clientLogos,
+  whatsappLink,
+} from "@/lib/siteData";
 import { trackEvent } from "@/lib/tracking";
+import { AssetImage } from "@/components/media/AssetImage";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 
@@ -16,8 +22,8 @@ export function StorySection() {
       <div className="story-texture" aria-hidden="true" />
       <div className="content-container story-grid">
         <div className="story-portrait-wrap" data-reveal>
-          <img
-            src="/manus-storage/diretores-bsx-marketing_88bbbfbd.png"
+          <AssetImage
+            src="/assets/founders/diretores-bsx.png"
             alt="Diretores da BSX Marketing em encontro institucional"
             className="story-portrait"
             loading="lazy"
@@ -80,7 +86,7 @@ export function TrustAndContentSections() {
           <div className="logo-grid" data-reveal>
             {clientLogos.map(([name, src]) => (
               <div className="logo-cell" key={name}>
-                <img src={src} alt={`Logo ${name}`} loading="lazy" />
+                <AssetImage src={src} alt={`Logo ${name}`} loading="lazy" />
               </div>
             ))}
           </div>
@@ -124,7 +130,7 @@ export function TrustAndContentSections() {
                     trackEvent("article_open", { category: article.category })
                   }
                 >
-                  <img src={article.image} alt="" loading="lazy" />
+                  <AssetImage src={article.image} alt="" loading="lazy" />
                 </a>
                 <div className="article-body">
                   <p className="article-category">{article.category}</p>
@@ -178,14 +184,15 @@ export function ContactSection() {
   });
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const message = `Olá, sou ${contactForm.name}.%0A%0AEmpresa: ${contactForm.company || "Não informado"}%0AWhatsApp: ${contactForm.phone}%0AObjetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
+    // Quebras de linha reais: a codificação acontece uma única vez em buildWhatsappLink.
+    const message = `Olá, sou ${contactForm.name}.
+
+Empresa: ${contactForm.company || "Não informado"}
+WhatsApp: ${contactForm.phone}
+Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
     trackEvent("contact_form_submit", { origin: "landing_page" });
     setFormSent(true);
-    window.open(
-      `https://wa.me/5511943424395?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(buildWhatsappLink(message), "_blank", "noopener,noreferrer");
   };
   return (
     <section

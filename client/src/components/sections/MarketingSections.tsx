@@ -1,12 +1,12 @@
-/** Corporate editorial dark: manifesto como pausa visual e a Arquitetura de Crescimento como experiência de assinatura. */
+/** Manifesto (pausa visual) e Arquitetura de Crescimento (experiência de assinatura).
+ *  Soluções e Por que BSX vivem em SolutionsSection.tsx e WhySection.tsx. */
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, BarChart3, MessageCircle, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { architectureSteps, solutionCards } from "@/lib/siteData";
+import { architectureSteps } from "@/lib/siteData";
 import { trackEvent } from "@/lib/tracking";
 import { DUR, EASE } from "@/lib/motion";
-import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -613,109 +613,6 @@ export function ArchitectureSection() {
               <span>Quero esse sistema na minha empresa</span>
               <ArrowRight aria-hidden="true" size={16} />
             </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function SolutionsSection() {
-  return (
-    <section
-      id="solucoes"
-      className="solutions-section"
-      aria-labelledby="solutions-title"
-    >
-      <div className="solutions-texture" aria-hidden="true" />
-      <div className="content-container">
-        <div className="solutions-intro" data-reveal>
-          <p className="eyebrow">SOLUÇÕES BSX</p>
-          <h2 id="solutions-title">
-            Da presença digital à operação que converte.
-          </h2>
-          <p>
-            Soluções integradas para atrair a demanda certa, fortalecer sua
-            marca e transformar cada oportunidade em avanço comercial.
-          </p>
-        </div>
-        <div className="solutions-grid">
-          {solutionCards.map(card => {
-            const Icon = card.icon;
-            return (
-              <article className="solution-card" data-reveal key={card.title}>
-                <span className="solution-icon">
-                  <Icon size={28} strokeWidth={1.65} />
-                </span>
-                <h3>{card.title}</h3>
-                <ul>
-                  {card.items.map(item => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
-        <div className="solutions-cta" data-reveal>
-          <p>
-            Quando marketing, vendas e operação falam a mesma língua, o
-            crescimento deixa de ser uma aposta.
-          </p>
-          <WhatsAppButton placement="solutions" />
-        </div>
-      </div>
-      <div className="section-divider" aria-hidden="true" />
-    </section>
-  );
-}
-
-export function WhySection() {
-  return (
-    <section id="sobre" className="why-section" aria-labelledby="why-title">
-      <div className="content-container why-grid">
-        <div className="why-copy" data-reveal>
-          <p className="eyebrow">POR QUE BSX</p>
-          <h2 id="why-title">
-            Você não precisa de mais ações soltas. Precisa de uma operação
-            conectada.
-          </h2>
-          <p>
-            Quando comunicação, mídia e atendimento trabalham em direções
-            diferentes, o investimento cresce e a previsibilidade desaparece.
-          </p>
-          <p>
-            A BSX organiza a jornada completa: posicionamento, aquisição,
-            relacionamento e processo comercial. Assim, cada frente reforça a
-            próxima.
-          </p>
-          <p>
-            O resultado é um marketing mais claro para sua equipe, mais
-            relevante para seu público e muito mais alinhado aos objetivos do
-            negócio.
-          </p>
-          <p>
-            Não se trata de fazer mais. Trata-se de fazer o que move sua empresa
-            na direção certa.
-          </p>
-        </div>
-        <div className="why-visual" data-reveal>
-          <img
-            src="/manus-storage/bsx-marketing-bg02_4b657b26.webp"
-            alt="Profissional utilizando notebook com sinais de performance e comunicação"
-            loading="lazy"
-          />
-          <div className="metric-chip chip-like">
-            <Search size={15} />
-            <span>+88</span>
-          </div>
-          <div className="metric-chip chip-group">
-            <BarChart3 size={15} />
-            <span>+18</span>
-          </div>
-          <div className="metric-chip chip-message">
-            <MessageCircle size={15} />
-            <span>novo</span>
           </div>
         </div>
       </div>

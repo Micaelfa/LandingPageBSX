@@ -5,9 +5,9 @@ import { ClassicHero } from "@/components/hero/ClassicHero";
 import {
   ArchitectureSection,
   ManifestoQuote,
-  SolutionsSection,
-  WhySection,
 } from "@/components/sections/MarketingSections";
+import { SolutionsSection } from "@/components/sections/SolutionsSection";
+import { WhySection } from "@/components/sections/WhySection";
 import {
   ContactSection,
   SiteFooter,

@@ -1,22 +1,46 @@
-/** Corporate editorial dark: visible BSX mark and wordmark reused in page chrome. */
+/** Marca BSX. Se os arquivos de logo ainda não foram fornecidos, cai para o wordmark
+ *  tipográfico — o nome real da empresa, nunca uma imagem substituta. */
+import { useState } from "react";
+
 export function BrandLockup() {
+  const [logoMissing, setLogoMissing] = useState(false);
+
   return (
     <a
       href="#home"
       className="brand-lockup"
       aria-label="BSX Marketing — Início"
     >
-      <img
-        className="brand-symbol"
-        src="/manus-storage/bsx-mark-symbol_82bc195d.png"
-        alt=""
-        aria-hidden="true"
-      />
-      <img
-        className="brand-wordmark"
-        src="/manus-storage/bsx-logo_d2f96096.webp"
-        alt="BSX Marketing"
-      />
+      {logoMissing ? (
+        <span className="brand-fallback" aria-hidden="true">
+          BSX<small>Marketing</small>
+        </span>
+      ) : (
+        <>
+          <img
+            className="brand-symbol"
+            src="/assets/brand/bsx-symbol.png"
+            alt=""
+            aria-hidden="true"
+            onError={event => {
+              event.currentTarget.style.display = "none";
+            }}
+          />
+          <img
+            className="brand-wordmark"
+            src="/assets/brand/bsx-logo.webp"
+            alt="BSX Marketing"
+            onError={() => {
+              setLogoMissing(true);
+              if (import.meta.env.DEV) {
+                console.warn(
+                  "[BSX] Asset ausente: /assets/brand/bsx-logo.webp — ver client/public/assets/README.md"
+                );
+              }
+            }}
+          />
+        </>
+      )}
     </a>
   );
 }
