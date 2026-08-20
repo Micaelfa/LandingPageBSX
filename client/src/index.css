@@ -174,33 +174,15 @@ a {
   align-items: center;
   height: 100%;
 }
-.header-logo-img {
+.header-logo-img,
+.footer-logo-img {
   height: 40px;
   width: auto;
   object-fit: contain;
 }
-.brand-lockup {
-  width: 112px;
-  min-width: 112px;
-  height: 52px;
+.footer-logo {
   display: flex;
   align-items: center;
-  position: relative;
-}
-.brand-wordmark {
-  width: 92px;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  z-index: 1;
-}
-.brand-symbol {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  margin-right: -3px;
-  position: relative;
-  z-index: 2;
 }
 .site-nav {
   display: flex;
@@ -482,24 +464,6 @@ img[data-asset-missing] {
   background: rgba(209, 230, 220, 0.02);
   object-fit: contain;
 }
-.brand-fallback {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  color: var(--bsx-white);
-  font-family: "Sora", sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-.brand-fallback small {
-  color: var(--bsx-green-bright);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-}
-
 /* ---- Manifesto: a pausa ----------------------------------------------- */
 .manifesto-section {
   padding: clamp(120px, 17vh, 210px) 0 clamp(120px, 17vh, 210px);
@@ -1668,9 +1632,6 @@ img[data-asset-missing] {
   align-items: center;
   gap: 25px;
 }
-.site-footer .brand-lockup {
-  height: 40px;
-}
 .site-footer p {
   margin: 0 auto 0 0;
   color: rgba(209, 230, 220, 0.5);
@@ -1756,17 +1717,6 @@ img[data-asset-missing] {
   }
   .header-logo-img {
     height: 30px;
-  }
-  .brand-lockup {
-    width: 104px;
-    min-width: 104px;
-  }
-  .brand-wordmark {
-    width: 79px;
-  }
-  .brand-symbol {
-    width: 23px;
-    height: 23px;
   }
   .site-nav {
     display: none;
@@ -2052,10 +2002,8 @@ img[data-asset-missing] {
   .site-footer p {
     font-size: 10px;
   }
-  .site-footer .brand-lockup {
-    transform: scale(0.86);
-    transform-origin: left center;
-    margin-right: -12px;
+  .footer-logo-img {
+    height: 34px;
   }
 }
 

@@ -12,7 +12,6 @@ import {
 import { trackEvent } from "@/lib/tracking";
 import { DUR, EASE } from "@/lib/motion";
 import { AssetImage } from "@/components/media/AssetImage";
-import { BrandLockup } from "@/components/brand/BrandLockup";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -401,7 +400,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="content-container">
-        <BrandLockup />
+        <a href="#home" className="footer-logo" aria-label="BSX Marketing — Início">
+          <AssetImage
+            src="/assets/brand/bsx-logo.webp"
+            alt="BSX Marketing"
+            className="footer-logo-img"
+          />
+        </a>
         <p>Marketing, operação e crescimento com direção.</p>
         <a href="#home" aria-label="Voltar ao início">
           <Compass size={18} />
