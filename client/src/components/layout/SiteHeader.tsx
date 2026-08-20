@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navigation } from "@/lib/siteData";
-import { BrandLockup } from "@/components/brand/BrandLockup";
+import { AssetImage } from "@/components/media/AssetImage";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 
 const SCROLL_THRESHOLD = 32;
@@ -39,7 +39,13 @@ export function SiteHeader() {
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <BrandLockup />
+      <a href="#home" className="header-logo" aria-label="BSX Marketing — Início">
+        <AssetImage
+          src="/assets/brand/bsx-logo.webp"
+          alt="BSX Marketing"
+          className="header-logo-img"
+        />
+      </a>
       <nav
         className={`site-nav ${menuOpen ? "is-open" : ""}`}
         aria-label="Navegação principal"

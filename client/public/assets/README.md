@@ -22,7 +22,7 @@ explícita no console em desenvolvimento.
 | `brand/bsx-logo.webp` | `2026/07/logo-bsx-marketing.webp` | 241×158 | webp (preservado) |
 | `brand/bsx-symbol.png` | `2026/07/favicon-1.png` (master do ícone do site) | 376×376 | png (preservado) |
 | `hero/hero-operations.webp` | `2026/07/group-people-planning-marketing-campaign-with-laptop-charts-paper-notes-1.png` | 1920×764 | convertido PNG→WEBP (era 1,1 MB, ficou 28 KB, mesma resolução/proporção) |
-| `founders/diretores-bsx.png` | `2026/08/diretores-bsx-marketing-final-1.png` | 1254×1254 | png (preservado) |
+| `founders/diretores-bsx.png` | `2026/08/diretores-bsx-marketing.png` | 1254×1254 | png (preservado) |
 | `clients/cartao-de-todos.webp` | `2026/07/cliente-bsx-marketing-cartao-de-todos.webp` | 211×61 | webp (preservado) |
 | `clients/cdi-piraporinha.webp` | `2026/07/cliente-bsx-marketing-dei-piraporinha.webp` | 211×61 | webp (preservado) |
 | `clients/amor-saude.webp` | `2026/07/cliente-bsx-marketing-amor-saude-1.webp` | 211×61 | webp (preservado) |
@@ -35,9 +35,14 @@ explícita no console em desenvolvimento.
 
 Notas de mapeamento:
 
-- **Founders**: a URL levantada originalmente apontava para `diretores-bsx-marketing.png`
-  (sem sufixo), mas essa é uma revisão anterior — o site em produção atualmente serve
-  `diretores-bsx-marketing-final-1.png`. Usei a versão realmente publicada agora.
+- **Founders**: existem 3 revisões da mesma foto no WordPress do cliente —
+  `diretores-bsx-marketing.png` (colorida), `diretores-bsx-marketing-final.png` e
+  `diretores-bsx-marketing-final-1.png` (as duas últimas em preto e branco; é essa
+  "final-1" que o site oficial usa ao vivo hoje). Inicialmente usei a "final-1" por
+  ser a que está publicada no ar; o usuário pediu explicitamente para manter a foto
+  colorida, então troquei para `diretores-bsx-marketing.png` — mesma sessão de fotos,
+  mesmo enquadramento 1254×1254, apenas sem o tratamento P&B que o site oficial aplicou
+  na versão "final".
 - **CDI Piraporinha**: o arquivo oficial tem `dei` no nome (`cliente-bsx-marketing-dei-piraporinha.webp`),
   aparentemente um typo de quem fez o upload no WordPress. Confirmei visualmente que o
   logo é da CDI Piraporinha antes de salvar como `cdi-piraporinha.webp`.
