@@ -108,6 +108,9 @@ temp/
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
 
-# Manus version file (auto-generated, not part of source)
-client/public/__manus__/version.json
-.project-config.json
+# Um único lockfile versionado: pnpm-lock.yaml é a fonte de verdade.
+# `npm install` continua funcionando (resolve a partir do package.json).
+package-lock.json
+
+# Config local do Claude Code (pode variar por máquina)
+.claude/launch.json
