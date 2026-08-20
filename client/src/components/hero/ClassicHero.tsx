@@ -32,7 +32,7 @@ export function ClassicHero() {
       <div className="hero-inner">
         <div className="hero-content">
           <p className="eyebrow hero-eyebrow" data-hero="eyebrow">
-            ESTRATÉGIA • PERFORMANCE • TECNOLOGIA
+            ESTRATÉGIA • PERFORMANCE • SAÚDE
           </p>
 
           <h1 id="hero-title" className="hero-title">

@@ -119,14 +119,6 @@ export function StorySection() {
               uma operação mais consistente.
             </p>
           </div>
-          <a
-            className="story-button"
-            href="#contato"
-            data-story-fade
-            onClick={() => trackEvent("story_cta", { origin: "story" })}
-          >
-            Conheça a visão da BSX <ArrowRight size={18} />
-          </a>
         </div>
       </div>
     </section>
@@ -196,90 +188,183 @@ function ClientsSection() {
   );
 }
 
+function ContentSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [featured, ...secondary] = articles;
+
+  useLayoutEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(self => {
+      const lines = self.selector!("[data-blog-line]") as HTMLElement[];
+      const featuredMedia = self.selector!(".blog-featured-media")[0];
+      const items = self.selector!("[data-blog-item]") as HTMLElement[];
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root, start: "top 75%", once: true },
+        });
+        tl.from(lines, {
+          yPercent: 110,
+          duration: DUR.slow,
+          ease: EASE.out,
+          stagger: 0.06,
+        })
+          .from(
+            featuredMedia,
+            { opacity: 0, scale: 0.98, duration: DUR.slow, ease: EASE.out },
+            "-=0.5"
+          )
+          .from(
+            items,
+            { opacity: 0, y: 14, duration: DUR.normal, ease: EASE.out, stagger: 0.08 },
+            "-=0.4"
+          );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="conteudo"
+      className="content-section"
+      aria-labelledby="content-title"
+      ref={sectionRef}
+    >
+      <div className="content-container">
+        <div className="content-header">
+          <div>
+            <p className="eyebrow">CONTEÚDO ESTRATÉGICO</p>
+            <h2 id="content-title" className="content-title">
+              <span className="content-title-line">
+                <span data-blog-line>Ideias para tomar</span>
+              </span>
+              <span className="content-title-line">
+                <span data-blog-line>decisões melhores.</span>
+              </span>
+            </h2>
+          </div>
+          <a
+            href="https://bsxmarketing.com.br/blog/"
+            className="text-link"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackEvent("blog_view_all", { origin: "content" })}
+          >
+            Ver todos os artigos <ArrowRight size={18} />
+          </a>
+        </div>
+
+        <div className="blog-featured" data-blog-item>
+          <a
+            href={featured.href}
+            target="_blank"
+            rel="noreferrer"
+            className="blog-featured-media"
+            onClick={() =>
+              trackEvent("article_open", {
+                category: featured.category,
+                position: "featured",
+              })
+            }
+          >
+            <AssetImage src={featured.image} alt="" loading="lazy" />
+          </a>
+          <div className="blog-featured-copy">
+            <span className="blog-index" aria-hidden="true">
+              01
+            </span>
+            <p className="article-category">{featured.category}</p>
+            <h3>
+              <a
+                href={featured.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackEvent("article_open", {
+                    category: featured.category,
+                    position: "featured",
+                  })
+                }
+              >
+                {featured.title}
+              </a>
+            </h3>
+            <div className="article-footer">
+              <span>{featured.readTime}</span>
+              <a
+                href={featured.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ler ${featured.title}`}
+                onClick={() =>
+                  trackEvent("article_open", {
+                    category: featured.category,
+                    position: "featured",
+                  })
+                }
+              >
+                <ArrowRight size={19} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="blog-secondary">
+          {secondary.map((article, index) => (
+            <a
+              className="blog-secondary-item"
+              href={article.href}
+              target="_blank"
+              rel="noreferrer"
+              key={article.title}
+              data-blog-item
+              onClick={() =>
+                trackEvent("article_open", {
+                  category: article.category,
+                  position: "secondary",
+                })
+              }
+            >
+              <span className="blog-index" aria-hidden="true">
+                0{index + 2}
+              </span>
+              <div className="blog-secondary-media">
+                <AssetImage src={article.image} alt="" loading="lazy" />
+              </div>
+              <div className="blog-secondary-copy">
+                <p className="article-category">{article.category}</p>
+                <h3>{article.title}</h3>
+                <span className="blog-secondary-read">{article.readTime}</span>
+              </div>
+              <ArrowRight
+                className="blog-secondary-arrow"
+                aria-hidden="true"
+                size={18}
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function TrustAndContentSections() {
   return (
     <>
       <ClientsSection />
-      <section
-        id="conteudo"
-        className="content-section"
-        aria-labelledby="content-title"
-      >
-        <div className="content-container">
-          <div className="content-header" data-reveal>
-            <div>
-              <p className="eyebrow">CONTEÚDO ESTRATÉGICO</p>
-              <h2 id="content-title">
-                Conteúdo para decisões de marketing mais inteligentes.
-              </h2>
-            </div>
-            <a
-              href="https://bsxmarketing.com.br/blog/"
-              className="text-link"
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("blog_view_all", { origin: "content" })}
-            >
-              Ver todos os artigos <ArrowRight size={18} />
-            </a>
-          </div>
-          <div className="article-grid">
-            {articles.map(article => (
-              <article className="article-card" data-reveal key={article.title}>
-                <a
-                  href={article.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="article-image"
-                  onClick={() =>
-                    trackEvent("article_open", { category: article.category })
-                  }
-                >
-                  <AssetImage src={article.image} alt="" loading="lazy" />
-                </a>
-                <div className="article-body">
-                  <p className="article-category">{article.category}</p>
-                  <h3>
-                    <a
-                      href={article.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() =>
-                        trackEvent("article_open", {
-                          category: article.category,
-                        })
-                      }
-                    >
-                      {article.title}
-                    </a>
-                  </h3>
-                  <div className="article-footer">
-                    <span>{article.readTime}</span>
-                    <a
-                      href={article.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Ler ${article.title}`}
-                      onClick={() =>
-                        trackEvent("article_open", {
-                          category: article.category,
-                        })
-                      }
-                    >
-                      <ArrowRight size={19} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ContentSection />
     </>
   );
 }
 
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [formSent, setFormSent] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -299,45 +384,84 @@ Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
     setFormSent(true);
     window.open(buildWhatsappLink(message), "_blank", "noopener,noreferrer");
   };
+
+  useLayoutEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(self => {
+      const lines = self.selector!("[data-contact-line]") as HTMLElement[];
+      const fields = self.selector!("[data-contact-field]") as HTMLElement[];
+      const cta = self.selector!("[data-contact-cta]")[0];
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root, start: "top 75%", once: true },
+        });
+        tl.from(lines, {
+          yPercent: 110,
+          duration: DUR.slow,
+          ease: EASE.out,
+          stagger: 0.07,
+        })
+          .from(
+            fields,
+            { opacity: 0, y: 14, duration: DUR.normal, ease: EASE.out, stagger: 0.06 },
+            "-=0.4"
+          )
+          .from(
+            cta,
+            { opacity: 0, y: 14, duration: DUR.normal, ease: EASE.out },
+            "-=0.15"
+          );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="contato"
       className="contact-section"
       aria-labelledby="contact-title"
+      ref={sectionRef}
     >
       <div className="content-container contact-grid">
-        <div className="contact-copy" data-reveal>
-          <p className="eyebrow">VAMOS CONVERSAR</p>
-          <h2 id="contact-title">
-            Seu próximo ciclo de crescimento começa com uma decisão.
+        <div className="contact-heading">
+          <h2 id="contact-title" className="contact-title">
+            <span className="content-title-line">
+              <span data-contact-line>Vamos construir o próximo passo</span>
+            </span>
+            <span className="content-title-line">
+              <span data-contact-line>da sua empresa.</span>
+            </span>
           </h2>
-          <p>
+          <p data-contact-field>
             Compartilhe o momento do seu negócio. Nós avaliamos seus objetivos e
             iniciamos uma conversa prática sobre o caminho mais inteligente para
-            crescer.
+            seguir.
           </p>
-          <div className="contact-direct">
-            <span className="direct-icon">
-              <MessageCircle size={18} />
-            </span>
-            <div>
-              <small>WHATSAPP</small>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() =>
-                  trackEvent("whatsapp_click", { placement: "contact_direct" })
-                }
-              >
-                (11) 94342-4395
-              </a>
-            </div>
-          </div>
         </div>
-        <form className="contact-form" data-reveal onSubmit={submit}>
-          <label>
-            Nome{" "}
+        <div className="contact-side">
+          <a
+            className="contact-direct-link"
+            href={whatsappLink}
+            target="_blank"
+            rel="noreferrer"
+            data-contact-field
+            onClick={() =>
+              trackEvent("whatsapp_click", { placement: "contact_direct" })
+            }
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            <span>ou fale direto pelo WhatsApp — (11) 94342-4395</span>
+          </a>
+        </div>
+        <form className="contact-form" onSubmit={submit}>
+          <label data-contact-field>
+            Nome
             <input
               required
               name="name"
@@ -348,8 +472,8 @@ Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
               placeholder="Seu nome completo"
             />
           </label>
-          <label>
-            WhatsApp{" "}
+          <label data-contact-field>
+            WhatsApp
             <input
               required
               name="phone"
@@ -360,8 +484,8 @@ Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
               placeholder="(00) 00000-0000"
             />
           </label>
-          <label>
-            Empresa{" "}
+          <label data-contact-field>
+            Empresa
             <input
               name="company"
               value={contactForm.company}
@@ -371,8 +495,8 @@ Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
               placeholder="Nome da sua empresa"
             />
           </label>
-          <label>
-            Objetivo{" "}
+          <label data-contact-field>
+            Objetivo
             <textarea
               name="goal"
               value={contactForm.goal}
@@ -382,7 +506,11 @@ Objetivo: ${contactForm.goal || "Quero entender como a BSX pode ajudar."}`;
               placeholder="Conte um pouco sobre seu negócio e seus objetivos..."
             />
           </label>
-          <button type="submit" className="form-submit">
+          <button
+            type="submit"
+            className="form-submit"
+            data-contact-cta
+          >
             Quero conversar sobre crescimento <ArrowRight size={18} />
           </button>
           {formSent && (
