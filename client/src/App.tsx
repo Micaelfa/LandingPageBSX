@@ -7,13 +7,15 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CursorScrubLab from "./pages/CursorScrubLab";
+import HeroV2Lab from "./pages/HeroV2Lab";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      {/* Experimento isolado — não linkado no Header/Footer. Ver client/src/pages/CursorScrubLab.tsx */}
+      {/* Experimentos isolados — não linkados no Header/Footer. */}
       <Route path="/lab/cursor-scrub" component={CursorScrubLab} />
+      <Route path="/lab/hero-v2" component={HeroV2Lab} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
