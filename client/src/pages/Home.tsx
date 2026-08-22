@@ -1,7 +1,7 @@
 /** Corporate editorial dark: composed page shell; visual layout stays in its section modules and global stylesheet. */
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ClassicHero } from "@/components/hero/ClassicHero";
+import { HeroV2 } from "@/components/hero/HeroV2";
 import {
   ArchitectureSection,
   ManifestoQuote,
@@ -21,7 +21,7 @@ export default function Home() {
     <div className="site-shell">
       <SiteHeader />
       <main>
-        <ClassicHero />
+        <HeroV2 />
         <ManifestoQuote />
         <ArchitectureSection />
         <SolutionsSection />

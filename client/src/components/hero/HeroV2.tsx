@@ -1,7 +1,8 @@
-/** Hero V2 experimental (lab-only): vídeo cursor-scrub como ambiente visual do Hero,
- *  não o Hero oficial. Reaproveita tipografia/CTA globais (.eyebrow, .hero-title,
- *  .hero-copy, .hero-actions, .ghost-button) — zero alteração em index.css.
- *  Ver client/src/pages/HeroV2Lab.tsx. Não usado na rota "/". */
+/** Hero oficial da BSX (aprovado): vídeo cursor-scrub como ambiente visual do
+ *  Hero, controlado pela posição do cursor no desktop. Reaproveita tipografia/
+ *  CTA globais (.eyebrow, .hero-title, .hero-copy, .hero-actions, .ghost-button).
+ *  Usado tanto em "/" (Home.tsx) quanto no checkpoint /lab/hero-v2 — uma única
+ *  implementação, sem lógica duplicada. */
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
@@ -23,8 +24,14 @@ const HEADLINE = [
 const SRC = "/assets/interactive/bsx-system-scrub.mp4";
 const POSTER = "/assets/interactive/bsx-system-poster.webp";
 
-/** Estilos escopados a `.hero-v2-*` — classes exclusivas deste experimento, não
- *  colidem com nada em index.css. Mantidos co-localizados por ser um lab isolado. */
+type HeroV2Props = {
+  /** "lab" mantém os eventos de tracking isolados do funil real ao rodar no checkpoint. */
+  variant?: "production" | "lab";
+};
+
+/** Estilos escopados a `.hero-v2-*` — classes exclusivas deste Hero, não
+ *  colidem com nada em index.css. Mantidos co-localizados por serem
+ *  específicos desta composição (vídeo full-bleed + overlay). */
 const heroV2Styles = `
 .hero-v2 {
   position: relative;
@@ -53,6 +60,11 @@ const heroV2Styles = `
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(
+      ellipse 62% 60% at 20% 46%,
+      rgba(2, 8, 6, 0.22),
+      transparent 72%
+    ),
     linear-gradient(
       100deg,
       rgba(2, 8, 6, 0.9) 0%,
@@ -111,17 +123,17 @@ const heroV2Styles = `
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--text-faint);
+  color: var(--text-secondary);
   font-family: "Sora", sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   font-weight: 600;
 }
 .hero-v2-progress-track {
   position: relative;
   width: clamp(96px, 12vw, 160px);
-  height: 1px;
-  background: var(--line-medium);
+  height: 1.5px;
+  background: rgba(209, 230, 220, 0.24);
 }
 .hero-v2-progress-dot {
   --progress: 0;
@@ -173,11 +185,16 @@ const heroV2Styles = `
 }
 `;
 
-export function HeroV2Experimental() {
+export function HeroV2({ variant = "production" }: HeroV2Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const isMobile = useIsMobile();
+
+  const placement = variant === "lab" ? "hero_v2_lab" : "hero";
+  const primaryEvent = variant === "lab" ? "hero_v2_primary_cta" : "hero_primary_cta";
+  const secondaryEvent =
+    variant === "lab" ? "hero_v2_secondary_cta" : "hero_secondary_cta";
 
   // Descoberta: primeiro movimento real do cursor sobre o Hero esmaece a
   // instrução. Feito via classList direto (sem useState) — não deve
@@ -201,7 +218,7 @@ export function HeroV2Experimental() {
 
   return (
     <section
-      id="hero-v2"
+      id="home"
       className="hero-v2"
       aria-labelledby="hero-v2-title"
       ref={sectionRef}
@@ -249,18 +266,15 @@ export function HeroV2Experimental() {
 
           <div className="hero-actions">
             <WhatsAppButton
-              placement="hero_v2_lab"
+              placement={placement}
               label="Quero conversar com a BSX"
-              event="hero_v2_primary_cta"
+              event={primaryEvent}
               withArrow
             />
             <a
               className="ghost-button"
-              href="#"
-              onClick={event => {
-                event.preventDefault();
-                trackEvent("hero_v2_secondary_cta", { origin: "hero_v2_lab" });
-              }}
+              href="#arquitetura"
+              onClick={() => trackEvent(secondaryEvent, { origin: placement })}
             >
               <span>Ver como a BSX atua</span>
               <ArrowRight aria-hidden="true" size={16} />

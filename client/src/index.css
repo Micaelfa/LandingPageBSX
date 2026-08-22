@@ -154,10 +154,12 @@ a {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 160%;
+  height: 170%;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(2, 8, 6, 0.62), transparent);
+  /* Leve reforço sobre o Hero em vídeo: superfícies claras do frame não devem
+     derrubar o contraste da navegação — sem virar uma barra pesada. */
+  background: linear-gradient(180deg, rgba(2, 8, 6, 0.74), transparent);
   transition: opacity var(--dur-normal) var(--ease-out);
 }
 .site-header.is-scrolled {
@@ -193,13 +195,14 @@ a {
   margin-right: clamp(28px, 3.4vw, 60px);
 }
 .site-nav a {
-  color: var(--text-muted);
+  color: rgba(209, 230, 220, 0.66);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1;
   position: relative;
   padding: 10px 0;
+  text-shadow: 0 1px 3px rgba(2, 8, 6, 0.5);
   transition: color var(--dur-fast) var(--ease-out);
 }
 .site-nav a::after {
@@ -303,73 +306,6 @@ a {
   transform: translateX(4px);
 }
 
-.hero-section {
-  --hero-shift-x: 0px;
-  --hero-shift-y: 0px;
-  min-height: 660px;
-  height: min(100svh, 900px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--surface-base);
-}
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  will-change: transform;
-}
-.hero-image {
-  position: absolute;
-  inset: -3%;
-  background-color: var(--surface-base);
-  background-image: url("/assets/hero/hero-operations.webp");
-  background-position: calc(50% + var(--hero-shift-x))
-    calc(46% + var(--hero-shift-y));
-  background-size: cover;
-  background-repeat: no-repeat;
-  filter: saturate(0.7) brightness(0.82) contrast(1.06);
-  transform: translateZ(0);
-}
-/* Profundidade: escuro sólido à esquerda para o texto, luz controlada à direita. */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      95deg,
-      rgba(2, 8, 6, 0.97) 0%,
-      rgba(2, 8, 6, 0.93) 34%,
-      rgba(2, 8, 6, 0.6) 62%,
-      rgba(2, 8, 6, 0.34) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(2, 8, 6, 0.86) 0%,
-      transparent 34%,
-      transparent 62%,
-      rgba(2, 8, 6, 0.9) 100%
-    ),
-    radial-gradient(
-      ellipse 60% 55% at 78% 44%,
-      rgba(0, 158, 76, 0.12),
-      transparent 70%
-    );
-}
-.hero-inner {
-  width: min(var(--shell-max), calc(100% - 64px));
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-  padding-top: var(--header-h);
-  will-change: transform, opacity;
-}
-.hero-content {
-  max-width: 900px;
-}
 .eyebrow {
   color: var(--bsx-green-bright);
   font-family: "Sora", sans-serif;
@@ -415,31 +351,6 @@ h3 {
   align-items: center;
   gap: 14px;
 }
-.hero-foot {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: clamp(24px, 4vh, 46px);
-  width: min(var(--shell-max), calc(100% - 64px));
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.hero-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--text-faint);
-  font-family: "Sora", sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.22em;
-  font-weight: 600;
-}
-.hero-hint-rule {
-  width: 54px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--bsx-green), rgba(0, 158, 76, 0));
-}
-
 /* ---- Utilitário ------------------------------------------------------- */
 .visually-hidden {
   position: absolute;
@@ -1706,12 +1617,6 @@ img[data-asset-missing] {
   .site-nav a {
     font-size: 11px;
   }
-  .hero-inner {
-    width: calc(100% - 48px);
-  }
-  .hero-foot {
-    width: calc(100% - 48px);
-  }
   .hero-title {
     font-size: clamp(36px, 6.2vw, 58px);
     max-width: 16ch;
@@ -1797,20 +1702,6 @@ img[data-asset-missing] {
     color: var(--bsx-white);
     background: rgba(209, 230, 220, 0.05);
   }
-  .hero-section {
-    height: auto;
-    min-height: 100svh;
-    align-items: center;
-  }
-  .hero-inner {
-    width: calc(100% - 38px);
-    padding-top: calc(var(--header-h) + 24px);
-    padding-bottom: 72px;
-  }
-  .hero-foot {
-    width: calc(100% - 38px);
-    bottom: 34px;
-  }
   .hero-title {
     font-size: clamp(29px, 8.2vw, 38px);
     line-height: 1.1;
@@ -1831,10 +1722,6 @@ img[data-asset-missing] {
   .ghost-button,
   .outline-button {
     min-height: 50px;
-  }
-  .hero-hint {
-    font-size: 8px;
-    letter-spacing: 0.2em;
   }
   .content-container {
     width: calc(100% - 38px);

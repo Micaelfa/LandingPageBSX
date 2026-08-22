@@ -89,6 +89,16 @@ export const CursorScrubVideo = forwardRef<
     if (video.readyState >= 1) onLoadedMetadata();
     video.addEventListener("loadedmetadata", onLoadedMetadata);
 
+    // Evita flash preto: o poster permanece visível por baixo até o vídeo ter
+    // um frame decodificável de verdade (readyState >= HAVE_CURRENT_DATA),
+    // só então ele recebe um fade-in limpo por cima.
+    const onLoadedData = () => {
+      video.classList.remove("opacity-0");
+      video.classList.add("opacity-100");
+    };
+    if (video.readyState >= 2) onLoadedData();
+    video.addEventListener("loadeddata", onLoadedData);
+
     const setProgressFromPointer = (clientX: number, clientY: number) => {
       const bounds =
         tracking === "viewport"
@@ -146,6 +156,7 @@ export const CursorScrubVideo = forwardRef<
         window.cancelAnimationFrame(rafId);
         window.removeEventListener("scroll", onScroll);
         video.removeEventListener("loadedmetadata", onLoadedMetadata);
+        video.removeEventListener("loadeddata", onLoadedData);
       };
     }
 
@@ -161,6 +172,7 @@ export const CursorScrubVideo = forwardRef<
       window.cancelAnimationFrame(rafId);
       target.removeEventListener("pointermove", onPointerMove as EventListener);
       video.removeEventListener("loadedmetadata", onLoadedMetadata);
+      video.removeEventListener("loadeddata", onLoadedData);
     };
   }, [axis, reverse, smoothing, tracking, isMobile]);
 
@@ -169,25 +181,39 @@ export const CursorScrubVideo = forwardRef<
 
   return (
     <div ref={containerRef} className={className}>
-      {reduceMotion ? (
-        // eslint-disable-next-line jsx-a11y/img-redundant-alt
-        <img
-          src={poster}
-          alt="Prévia estática do vídeo (reduced motion)"
-          className="h-full w-full object-cover"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          muted
-          playsInline
-          preload="auto"
-          controls={false}
-          className="h-full w-full object-cover"
-        />
-      )}
+      {/* Wrapper interno sempre relative — independe do position que o
+          className do consumidor aplicar ao container externo. */}
+      <div style={{ position: "relative", width: "100%", height: "100%" }}>
+        {reduceMotion ? (
+          // eslint-disable-next-line jsx-a11y/img-redundant-alt
+          <img
+            src={poster}
+            alt="Prévia estática do vídeo (reduced motion)"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <>
+            {poster && (
+              <img
+                src={poster}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            <video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              muted
+              playsInline
+              preload="auto"
+              controls={false}
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 });
