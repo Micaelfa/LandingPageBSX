@@ -42,7 +42,7 @@ export default function CursorScrubLab() {
             poster={POSTER}
             axis="horizontal"
             reverse={false}
-            smoothing={0.18}
+            smoothing={0.22}
             tracking="component"
             className="h-full w-full"
             onDebugFrame={handleDebugFrame}

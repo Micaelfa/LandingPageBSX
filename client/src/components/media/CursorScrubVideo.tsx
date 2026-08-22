@@ -46,7 +46,7 @@ export const CursorScrubVideo = forwardRef<
     poster,
     axis = "horizontal",
     reverse = false,
-    smoothing = 0.18,
+    smoothing = 0.22,
     tracking = "component",
     className,
     onDebugFrame,
