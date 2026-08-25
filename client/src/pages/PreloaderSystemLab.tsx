@@ -87,7 +87,7 @@ export default function PreloaderSystemLab() {
         <div>
           <div>scrub (pausa a timeline p/ screenshot):</div>
           <div style={{ display: "flex", gap: 6, marginTop: 4, flexWrap: "wrap" }}>
-            {[0, 0.1, 0.25, 0.4, 0.55, 0.65, 0.75, 0.85, 0.93, 1].map(f => (
+            {[0, 0.05, 0.11, 0.15, 0.25, 0.35, 0.45, 0.52, 0.6, 0.67, 0.73, 0.86, 1].map(f => (
               <button key={f} onClick={() => scrubTo(f)} style={btnStyle}>
                 {Math.round(f * 100)}%
               </button>
