@@ -19,7 +19,9 @@ function Router() {
       <Route path="/lab/cursor-scrub" component={CursorScrubLab} />
       <Route path="/lab/hero-v2" component={HeroV2Lab} />
       <Route path="/lab/preloader" component={PreloaderLab} />
-      <Route path="/lab/preloader-system" component={PreloaderSystemLab} />
+      {/* Ferramenta de QA do preloader de produção (BrandPreloaderSystem) — replay/scrub só
+          fazem sentido em desenvolvimento; em build de produção a rota nem é registrada. */}
+      {import.meta.env.DEV && <Route path="/lab/preloader-system" component={PreloaderSystemLab} />}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

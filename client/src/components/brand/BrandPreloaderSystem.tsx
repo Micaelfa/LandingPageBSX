@@ -1,20 +1,30 @@
-/** Preloader v3 — "system convergence" com física de arremesso: MARKETING + OPERAÇÃO + RESULTADO
- *  se conectam a um ponto central em 3 pulsos sucessivos (sistema acorda → MARKETING+OPERAÇÃO são
- *  arremessados e absorvidos → RESULTADO é arremessado com mais força e absorvido), um silêncio
- *  visual muito curto, então o núcleo expande (clip-path circle) até cobrir a viewport e essa
- *  camada verde sobe revelando o Hero. Não usa logo — é uma assinatura de motion baseada na tese
- *  da BSX (marketing + operação → resultado), não uma equação literal na tela.
+/** Preloader de produção — "system convergence" com física de arremesso: MARKETING + OPERAÇÃO +
+ *  RESULTADO se conectam a um ponto central em 3 pulsos sucessivos (sistema acorda → MARKETING+
+ *  OPERAÇÃO são arremessados e absorvidos → RESULTADO é arremessado com mais força e absorvido),
+ *  um silêncio visual muito curto, então o núcleo expande (clip-path circle) até cobrir a viewport
+ *  e essa camada verde sobe revelando o Hero. Não usa logo — é uma assinatura de motion baseada na
+ *  tese da BSX (marketing + operação → resultado), não uma equação literal na tela.
  *
- *  V2 (composição/posições atuais, aprovadas) fazia só um pulso simultâneo nas 3 linhas e depois
- *  um fade coletivo — ficava "diagrama estático". V3 preserva composição e cores, mas troca o
- *  fade coletivo por um arremesso físico (antecipação → lançamento com aceleração forte → escala
- *  cresce e comprime → absorção pelo núcleo), em 3 beats sucessivos, com glow e reação do núcleo
- *  escalando a cada beat. Substitui o preloader de line-fragments (BrandPreloader.tsx, ainda em
- *  /lab/preloader) — os dois ficam lado a lado até aprovação final; nenhum integrado a "/".
+ *  Motion aprovado visualmente via gravação real em /lab/preloader-system — NÃO alterar timing,
+ *  cores, easing ou física de arremesso aqui sem nova aprovação. Este é o MESMO componente usado
+ *  pela Home (client/src/pages/Home.tsx) e pelo lab (client/src/pages/PreloaderSystemLab.tsx);
+ *  o lab só adiciona controles de replay/scrub por fora, nunca duplica a timeline.
+ *
+ *  Substitui o preloader de line-fragments (BrandPreloader.tsx, ainda em /lab/preloader, mantido
+ *  intacto como referência histórica — não integrado a "/").
  */
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { EASE, prefersReducedMotion } from "@/lib/motion";
+
+/** Seletor do container que envolve toda a Landing (Home.tsx e as páginas de lab usam a mesma
+ *  classe) — recebe `inert` enquanto o preloader está ativo, para que Tab não foque CTAs/nav
+ *  escondidos atrás do overlay. Acoplamento por classe é intencional: evita passar refs entre
+ *  Home e o preloader só para isso. */
+const SITE_ROOT_SELECTOR = ".site-shell";
+/** Fail-safe: se a timeline do GSAP nunca completar (erro de browser, tab throttling, etc.),
+ *  o preloader se auto-encerra e libera o site de qualquer forma. */
+const SAFETY_TIMEOUT_MS = 4500;
 
 type ConceptId = "marketing" | "operacao" | "resultado";
 
@@ -51,9 +61,14 @@ function shouldRun(forceReplay?: boolean): boolean {
   if (forceReplay) return true;
   if (typeof window === "undefined") return true;
   try {
-    if (new URLSearchParams(window.location.search).get("preloader") === "1") return true;
+    // ?preloader=1 só força replay em desenvolvimento — nunca em produção.
+    if (import.meta.env.DEV && new URLSearchParams(window.location.search).get("preloader") === "1") {
+      return true;
+    }
     return sessionStorage.getItem(SESSION_KEY) !== "1";
   } catch {
+    // sessionStorage indisponível (modo privado, política do navegador, etc.) — mostra o
+    // preloader nesta montagem e segue normalmente; nunca trava o site por causa disso.
     return true;
   }
 }
@@ -125,6 +140,7 @@ export function BrandPreloaderSystem({
   const systemLayerRef = useRef<HTMLDivElement>(null);
   const greenLayerRef = useRef<HTMLDivElement>(null);
   const [active] = useState(() => shouldRun(forceReplay));
+  const [finished, setFinished] = useState(false);
   const { w, h } = useViewportSize();
   const { center, nodes, diagonal, narrow } = computeGeometry(w, h);
   const centerRadius = narrow ? 5 : 6;
@@ -144,12 +160,29 @@ export function BrandPreloaderSystem({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const siteRoot = document.querySelector(SITE_ROOT_SELECTOR);
+    siteRoot?.setAttribute("inert", "");
 
-    const finish = () => {
+    let hasFinished = false;
+    const releaseSiteRoot = () => {
       document.body.style.overflow = previousOverflow;
+      siteRoot?.removeAttribute("inert");
+    };
+    // Idempotente de propósito: pode ser chamada pelo onComplete do GSAP OU pelo
+    // safety timeout (ver abaixo) — nunca deve rodar duas vezes nem lutar consigo mesma.
+    const finish = () => {
+      if (hasFinished) return;
+      hasFinished = true;
+      clearTimeout(safetyTimeoutId);
+      releaseSiteRoot();
       markSeen();
+      setFinished(true);
       onComplete?.();
     };
+
+    // Fail-safe: se a timeline nunca chamar onComplete (erro de browser, tab
+    // congelada, etc.), libera o site de qualquer forma depois de alguns segundos.
+    const safetyTimeoutId = window.setTimeout(finish, SAFETY_TIMEOUT_MS);
 
     const radiusProxy = { r: centerRadius };
     const syncClip = () => {
@@ -352,12 +385,17 @@ export function BrandPreloaderSystem({
 
     return () => {
       ctx.revert();
-      document.body.style.overflow = previousOverflow;
+      clearTimeout(safetyTimeoutId);
+      // Se o componente for desmontado sem passar por finish() (hot-reload, o pai
+      // remover o preloader por algum outro motivo), o site nunca pode ficar preso.
+      releaseSiteRoot();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, center.x, center.y, diagonal]);
 
-  if (!active) return null;
+  // Depois que a timeline termina, desmonta o preloader por completo — nada de overlay
+  // invisível, listeners ou timelines antigas sobrando na página.
+  if (!active || finished) return null;
 
   return (
     <div
@@ -367,12 +405,16 @@ export function BrandPreloaderSystem({
       style={{
         position: "fixed",
         inset: 0,
+        // O maior z-index já usado no projeto é 30 (client/src/index.css) — 100 garante
+        // folga sobre Header, Hero e qualquer overlay atual ou futuro da Landing.
         zIndex: 100,
         background: "var(--surface-base)",
         overflow: "hidden",
       }}
     >
-      <div ref={systemLayerRef} style={{ position: "absolute", inset: 0 }}>
+      {/* MARKETING/OPERAÇÃO/RESULTADO são decoração de motion, não conteúdo — a marcação
+          role="status"/aria-label acima já é o que leitores de tela devem anunciar. */}
+      <div ref={systemLayerRef} aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
         <svg
           width={w}
           height={h}
