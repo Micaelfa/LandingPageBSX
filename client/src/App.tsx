@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import CursorScrubLab from "./pages/CursorScrubLab";
 import HeroV2Lab from "./pages/HeroV2Lab";
 import PreloaderLab from "./pages/PreloaderLab";
+import PreloaderSystemLab from "./pages/PreloaderSystemLab";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/lab/cursor-scrub" component={CursorScrubLab} />
       <Route path="/lab/hero-v2" component={HeroV2Lab} />
       <Route path="/lab/preloader" component={PreloaderLab} />
+      <Route path="/lab/preloader-system" component={PreloaderSystemLab} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
